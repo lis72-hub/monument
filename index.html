@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#303030" />
+  <meta name="description" content="Изготовление памятников, гравировка, установка и благоустройство мест захоронения в Саратове. Каталог изделий и предварительный расчёт стоимости." />
+  <title>Тихая память — памятники и благоустройство в Саратове</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f6f2;
+      --white: #fff;
+      --ink: #252724;
+      --muted: #777777;
+      --green: #555555;
+      --green-dark: #343434;
+      --frame: #303030;
+      --frame-muted: #d0d0d0;
+      --sand: #e9e4d9;
+      --line: #e6e4de;
+      --accent: #c7a874;
+      --radius: 18px;
+      --shadow: 0 16px 45px rgba(34, 40, 34, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Manrope, sans-serif; line-height: 1.55;
+    }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 92px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .eyebrow { color: #858585; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, .serif { font-family: "Playfair Display", serif; font-weight: 500; }
+    h1 { font-size: clamp(42px, 6vw, 74px); line-height: 1.04; letter-spacing: -.035em; margin: 18px 0; }
+    h2 { font-size: clamp(34px, 4vw, 48px); line-height: 1.12; margin: 10px 0 0; letter-spacing: -.025em; }
+    h3 { line-height: 1.25; }
+    .lead { color: var(--muted); font-size: 16px; max-width: 560px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 1px solid transparent; border-radius: 999px; padding: 13px 21px;
+      background: var(--green); color: white; font-weight: 700; cursor: pointer;
+      transition: .2s ease; min-height: 48px;
+    }
+    .btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-outline { color: var(--green); border-color: #b9b9b9; background: transparent; }
+    .btn-outline:hover { color: white; border-color: var(--green); }
+    .btn-light { background: white; color: var(--green); }
+    .btn-light:hover { background: #f4f3ef; color: var(--green-dark); }
+    .btn-small { padding: 9px 15px; min-height: 40px; font-size: 13px; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: var(--frame); color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; white-space: nowrap; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-family: serif; font-size: 22px; }
+    .brand small { display: block; color: var(--frame-muted); font-size: 9px; letter-spacing: .11em; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: var(--frame-muted); font-size: 13px; font-weight: 700; }
+    .nav-links a:hover, .nav-contact:hover { color: #e1c99e; }
+    .nav-contact { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .menu-toggle { display: none; border: 0; background: none; color: inherit; font-size: 24px; cursor: pointer; }
+    .hero { padding: 66px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .hero-copy .lead { margin-bottom: 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 12px; margin-top: 22px; }
+    .hero-note span { color: var(--green); font-weight: 800; }
+    .hero-art {
+      min-height: 440px; position: relative; border-radius: 26px; overflow: hidden;
+      background: #d9d9d7; display: grid; place-items: center;
+    }
+    .hero-art::before, .hero-art::after { display: none; }
+    .hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .hero-tag { position: absolute; bottom: 23px; right: 24px; z-index: 2; padding: 12px 16px; border-radius: 13px; background: rgba(255,255,255,.88); box-shadow: var(--shadow); font-size: 12px; }
+    .hero-tag b { display: block; font-size: 16px; }
+    .trust-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+    .trust-item { background: #fff; border: 1px solid var(--line); padding: 15px 17px; border-radius: 14px; }
+    .trust-item b { display: block; font-size: 16px; }
+    .trust-item span { color: var(--muted); font-size: 11px; }
+    .config-section { background: #eeede7; }
+    .config-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, .75fr); gap: 24px; align-items: stretch; }
+    .viewer, .config-panel { border-radius: var(--radius); overflow: hidden; background: white; box-shadow: var(--shadow); }
+    .viewer { position: relative; min-height: 570px; background: #e7e9e4; border: 2px solid #929994; }
+    #scene { position: absolute; inset: 0; }
+    #scene canvas { display: block; width: 100%; height: 100%; }
+    .viewer-tip { position: absolute; left: 17px; bottom: 15px; background: rgba(255,255,255,.88); border-radius: 10px; padding: 8px 12px; color: var(--muted); font-size: 11px; }
+    .config-panel { padding: 24px; }
+    .config-panel h3 { margin-bottom: 4px; font-size: 20px; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin-bottom: 19px; }
+    .control-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 11px; color: #656a62; font-weight: 800; }
+    .field select, .field input, .field textarea {
+      width: 100%; border: 1px solid #e2e3dc; border-radius: 10px; background: #fbfbf9;
+      padding: 11px 12px; outline: none; color: var(--ink); min-height: 43px;
+    }
+    .field select:focus, .field input:focus, .field textarea:focus { border-color: #8a8a8a; }
+    .field input[type="range"] { padding: 0; accent-color: var(--green); min-height: 22px; }
+    .range-line { display: flex; align-items: center; gap: 10px; }
+    .range-value { min-width: 48px; font-size: 12px; font-weight: 800; }
+    .check-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .check { display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 9px; font-size: 11px; cursor: pointer; }
+    .check input { accent-color: var(--green); }
+    .price-box { margin-top: 18px; background: #f3f2ed; border-radius: 14px; padding: 15px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .price-box span { display: block; color: var(--muted); font-size: 11px; }
+    .price-box strong { font-size: 25px; letter-spacing: -.03em; }
+    .price-note { color: var(--muted); font-size: 10px; margin: 9px 0 14px; }
+    .config-panel > .btn { width: 100%; }
+    .catalog-toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; align-items: center; }
+    .filter-btn { border: 1px solid #d6d6d6; background: transparent; color: #595959; padding: 9px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: var(--green); border-color: var(--green); color: white; }
+    .search { margin-left: auto; max-width: 230px; border: 1px solid #dedfd9; border-radius: 99px; padding: 10px 15px; background: white; outline: 0; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 12px; transition: .2s; }
+    .product-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .product-art { height: 145px; border-radius: 11px; display: grid; place-items: center; position: relative; overflow: hidden; background: linear-gradient(140deg, #e9e9e9, #d5d5d5); }
+    .product-art::before { content: ""; position: absolute; width: 85px; height: 110px; border-radius: 40px 40px 3px 3px; background: linear-gradient(100deg, #3d4541, #737974 50%, #333a36); box-shadow: 10px 12px 17px rgba(40,45,40,.18); }
+    .product-art::after { content: "✦"; position: absolute; color: #d0bd99; font-size: 18px; transform: translateY(-20px); }
+    .product-art.type-1::before { border-radius: 4px; width: 90px; height: 100px; }
+    .product-art.type-2::before { border-radius: 48% 48% 4px 4px; width: 85px; height: 110px; }
+    .product-art.type-3::before { width: 120px; height: 18px; border-radius: 3px; transform: translateY(22px); }
+    .product-art.type-4::before { width: 110px; height: 70px; border-radius: 10px; transform: translateY(20px); }
+    .product-art.type-5::before { width: 48px; height: 95px; border-radius: 12px 12px 22px 22px; }
+    .product-art.type-6::before { width: 115px; height: 50px; border-radius: 8px; transform: translateY(25px); }
+    .product-art.type-7::before { width: 120px; height: 12px; border-radius: 2px; transform: translateY(28px); }
+    .product-card h3 { font-size: 14px; margin: 12px 0 6px; }
+    .product-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .product-price { font-weight: 800; font-size: 14px; }
+    .product-category { color: var(--muted); font-size: 10px; }
+    .product-card .btn { margin-top: 12px; width: 100%; }
+    .empty-state { grid-column: 1/-1; text-align: center; padding: 40px; color: var(--muted); }
+    .gallery-section { background: #eeede7; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .gallery-card { border-radius: 16px; overflow: hidden; background: white; }
+    .gallery-art { height: 230px; position: relative; display: grid; place-items: center; overflow: hidden; background: linear-gradient(135deg,#d9d9d9,#efefef); }
+    .gallery-art:nth-child(2) { background: linear-gradient(135deg,#dbdbdb,#bdbdbd); }
+    .gallery-card:nth-child(2) .gallery-art { background: linear-gradient(135deg,#d8d8d8,#ececec); }
+    .gallery-card:nth-child(3) .gallery-art { background: linear-gradient(135deg,#e4e4e4,#c8c8c8); }
+    .gallery-stone { width: 105px; height: 155px; background: linear-gradient(100deg,#303734,#69716a 50%,#343b37); border-radius: 52px 52px 3px 3px; box-shadow: 18px 18px 25px #29342d44; position: relative; }
+    .gallery-stone::after { content: "✦"; position: absolute; color: #cbb58d; top: 38px; left: 0; right: 0; text-align: center; }
+    .gallery-base { position: absolute; width: 160px; height: 16px; background: #5d655e; bottom: 30px; }
+    .gallery-caption { padding: 16px 18px; }
+    .gallery-caption b { display: block; }
+    .gallery-caption span { color: var(--muted); font-size: 12px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .service-card { padding: 23px; border: 1px solid var(--line); background: white; border-radius: 15px; }
+    .service-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; color: var(--green); background: #eeeeee; font-size: 19px; margin-bottom: 18px; }
+    .service-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .service-card p { font-size: 12px; color: var(--muted); margin: 0; }
+    .price-section { background: var(--green); color: white; }
+    .price-section .eyebrow { color: #cccccc; }
+    .price-section .lead { color: #d5d5d5; }
+    .price-table { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+    .price-line { display: flex; justify-content: space-between; gap: 15px; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 13px; }
+    .price-line span:last-child { white-space: nowrap; color: #e1c99e; font-weight: 800; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    details { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 17px 18px; }
+    summary { cursor: pointer; font-weight: 800; font-size: 13px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::after { content: "+"; color: var(--green); font-size: 19px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+    #faq { padding-bottom: 30px; }
+    #reviews { padding-top: 30px; scroll-margin-top: 76px; }
+    .review-invite {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+      padding: 0; background: transparent; border: 0; box-shadow: none;
+    }
+    .review-card {
+      background: white; border: 1px solid var(--line); border-radius: 15px; padding: 22px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .review-stars { color: var(--accent); font-size: 16px; letter-spacing: 2px; }
+    .review-card blockquote { margin: 0; font-size: 14px; line-height: 1.65; flex: 1; }
+    .review-author { font-size: 13px; font-weight: 800; }
+    .review-note { grid-column: 1/-1; font-size: 11px; color: var(--muted); text-align: center; margin: 0; }
+    .review-invite h3 { margin-bottom: 8px; }
+    .contact-section { padding: 34px 0 38px; display: flex; align-items: center; overflow: visible; background: var(--frame); color: white; scroll-margin-top: 76px; }
+    .contact-section .section-head { margin-bottom: 16px; }
+    .contact-section .eyebrow { color: #cccccc; }
+    .contact-section h2 { font-size: clamp(28px, 3vw, 36px); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .contact-info { padding: 0; background: transparent; color: white; display: flex; flex-wrap: wrap; align-content: start; }
+    .contact-info h3 { font: 500 24px "Playfair Display", serif; margin-bottom: 10px; flex: 0 0 100%; }
+    .contact-info p { color: #d4d4d4; font-size: 13px; margin-bottom: 12px; flex: 0 0 100%; }
+    .contact-item { flex: 0 0 50%; padding: 10px 14px 10px 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .contact-item span { display: block; color: #c5c5c5; font-size: 11px; }
+    .contact-item b { font-size: 15px; }
+    .form-card { background: white; border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+    .form-card h3 { margin-bottom: 5px; }
+    .form-card .lead { font-size: 12px; margin-bottom: 20px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .field.full { grid-column: 1/-1; }
+    .form-card textarea { min-height: 90px; resize: vertical; }
+    .form-card .btn { width: 100%; margin-top: 15px; }
+    .form-help { text-align: center; color: var(--muted); font-size: 10px; margin: 10px 0 0; }
+    .contact-form { align-self: center; }
+    .contact-form .lead { color: var(--muted); }
+    .form-status { color: var(--green-dark); font-size: 13px; margin: 0; }
+    .form-status:not(:empty) { margin-top: 12px; }
+    footer { background: var(--frame); color: var(--frame-muted); padding: 0; font-size: 11px; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 22px; padding: 16px 0 17px; border-top: 1px solid rgba(255,255,255,.15); }
+    .footer-row > * { white-space: nowrap; }
+    .footer-row a { color: #e1c99e; font-weight: 800; }
+    .footer-row a:hover { color: #fff; }
+    .footer-brand { color: var(--frame-muted); font-weight: 700; }
+    .toast { position: fixed; z-index: 50; bottom: 20px; left: 50%; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: #303030; color: white; padding: 12px 18px; border-radius: 99px; font-size: 12px; transition: .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    @media (max-width: 900px) {
+      .nav-links { gap: 12px; font-size: 11px; }
+      .nav-contact { display: none; }
+      .hero-grid { gap: 25px; }
+      .config-grid { grid-template-columns: 1fr; }
+      .viewer { min-height: 470px; }
+      .product-grid { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 28px, 540px); }
+      .section { padding: 64px 0; }
+      .nav { min-height: 65px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 14px 20px 20px; background: var(--frame); border-bottom: 1px solid rgba(255,255,255,.14); flex-direction: column; align-items: stretch; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 7px; font-size: 14px; }
+      .hero { padding: 45px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 330px; }
+      .trust-row { grid-template-columns: 1fr 1fr; margin-top: 25px; }
+      .section-head { display: block; }
+      .section-head .btn { margin-top: 18px; }
+      .viewer { min-height: 340px; }
+      .config-panel { padding: 19px; }
+      .control-grid { gap: 11px 8px; }
+      .field select, .field input { padding: 10px; font-size: 12px; }
+      .product-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+      .product-card { padding: 9px; }
+      .product-art { height: 120px; }
+      .product-card h3 { font-size: 12px; }
+      .product-price { font-size: 12px; }
+      .product-card .btn { font-size: 11px; padding: 8px; }
+      .search { width: 100%; max-width: none; margin: 0; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-art { height: 210px; }
+      .services-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .service-card { padding: 16px; }
+      .service-card h3 { font-size: 13px; }
+      .service-card p { font-size: 11px; }
+      .price-table, .faq-grid, .contact-grid { grid-template-columns: 1fr; }
+      .contact-section { padding: 24px 0; }
+      .contact-grid { gap: 16px; }
+      .contact-info p { margin-bottom: 12px; }
+      .contact-item { margin-bottom: 4px; padding: 7px 0; }
+      .contact-info h3 { display: none; }
+      .review-invite { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+      .contact-form .field input { font-size: 16px; }
+      .footer-row { justify-content: center; text-align: center; }
+    }
+    @media (max-width: 390px) {
+      .control-grid, .form-grid { grid-template-columns: 1fr; }
+      .field.full, .form-grid .field.full { grid-column: auto; }
+      .check-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">Т</span>
+      <span>ТИХАЯ ПАМЯТЬ<small>КАМЕНЬ • ЗАБОТА • ПАМЯТЬ</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#constructor">Конструктор</a><a href="#catalog">Каталог</a>
+      <a href="#works">Работы</a><a href="#services">Услуги</a>
+      <a href="#prices">Цены</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav-contact" href="tel:+78005553535">8 800 555-35-35</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Изготовление памятников под ключ в Саратове</div>
+          <h1>Память,<br>воплощённая в камне</h1>
+          <p class="lead">Помогаем создать достойное место памяти: от первого эскиза до установки и благоустройства участка.</p>
+          <div class="hero-actions">
+            <a href="#constructor" class="btn">Собрать памятник <span>↗</span></a>
+            <a href="#catalog" class="btn btn-outline">Смотреть каталог</a>
+            <button class="btn btn-outline" type="button" data-contact-open>Оставить заявку</button>
+          </div>
+          <div class="hero-note"><span>✓</span> Бесплатный замер · Гарантия на работы · Рассрочка</div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-photo" src="rip.jpeg" alt="Памятник из чёрного гранита" />
+        </div>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><b>15+ лет</b><span>опыта в камнеобработке</span></div>
+        <div class="trust-item"><b>2 400+</b><span>выполненных проектов</span></div>
+        <div class="trust-item"><b>До 10 лет</b><span>гарантия на изделия</span></div>
+        <div class="trust-item"><b>Под ключ</b><span>доставка и установка</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section config-section" id="constructor">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">Интерактивный подбор</div><h2>Соберите свой проект</h2></div>
+        <p class="lead">Выберите параметры и аксессуары — модель и ориентировочная стоимость обновятся автоматически.</p>
+      </div>
+      <div class="config-grid">
+        <div class="viewer">
+          <div id="scene"></div>
+          <div class="viewer-tip" id="viewerTip" role="status">Загрузка 3D-модели…</div>
+        </div>
+        <div class="config-panel">
+          <h3>Параметры памятника</h3>
+          <p class="panel-sub">Предварительная комплектация проекта</p>
+          <div class="control-grid">
+            <div class="field">
+              <label for="shape">Форма стелы</label>
+              <select id="shape">
+                <option value="arch">Арка</option><option value="classic">Скруглённая</option>
+                <option value="rect">Прямоугольная</option><option value="wave">Волна</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stone">Камень</label>
+              <select id="stone">
+                <option value="black">Габбро-диабаз</option><option value="gray">Серый гранит</option>
+                <option value="red">Красный гранит</option><option value="green">Зелёный гранит</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ширина стелы</label>
+              <div class="range-line"><input id="width" type="range" min="60" max="100" step="5" value="80"><span class="range-value" id="widthVal">80 см</span></div>
+            </div>
+            <div class="field">
+              <label>Высота стелы</label>
+              <div class="range-line"><input id="height" type="range" min="90" max="140" step="5" value="120"><span class="range-value" id="heightVal">120 см</span></div>
+            </div>
+            <div class="field full">
+              <label for="inscription">Надпись на памятнике</label>
+              <input id="inscription" type="text" maxlength="36" value="Светлая память" placeholder="Введите текст">
+            </div>
+            <div class="field full">
+              <label for="portrait">Портрет (необязательно)</label>
+              <input id="portrait" type="file" accept="image/*">
+            </div>
+            <div class="field full">
+              <label>Дополнительные элементы</label>
+              <div class="check-row">
+                <label class="check"><input type="checkbox" id="flowerbed"> Цветник</label>
+                <label class="check"><input type="checkbox" id="slab"> Плита</label>
+                <label class="check"><input type="checkbox" id="vase"> Ваза</label>
+                <label class="check"><input type="checkbox" id="bench"> Скамейка</label>
+                <label class="check"><input type="checkbox" id="tiles"> Тротуарная плитка</label>
+                <label class="check"><input type="checkbox" id="fence"> Ограда</label>
+              </div>
+            </div>
+            <div class="field full" id="fenceField" style="display:none">
+              <label for="fenceModel">Модель ограды — 7 вариантов</label>
+              <select id="fenceModel">
+                <option value="1">Модель 1 — классическая</option><option value="2">Модель 2 — строгая</option>
+                <option value="3">Модель 3 — кованая</option><option value="4">Модель 4 — с узором</option>
+                <option value="5">Модель 5 — гранитная</option><option value="6">Модель 6 — минимализм</option>
+                <option value="7">Модель 7 — декоративная</option>
+              </select>
+            </div>
+          </div>
+          <div class="price-box"><div><span>Ориентировочная стоимость</span><strong id="configPrice">от 0 ₽</strong></div><span>ⓘ</span></div>
+          <p class="price-note">Точная стоимость зависит от гравировки, наличия камня и условий монтажа.</p>
+          <button class="btn" id="projectButton">Отправить проект на расчёт ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">Изделия и аксессуары</div><h2>Каталог</h2></div>
+        <p class="lead">Выберите готовое изделие или оставьте заявку — поможем подобрать вариант под ваш участок.</p>
+      </div>
+      <div class="catalog-toolbar" id="filters"></div>
+      <div class="product-grid" id="products"></div>
+    </div>
+  </section>
+
+  <section class="section gallery-section" id="works">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">Наши проекты</div><h2>Галерея работ</h2></div>
+        <button class="btn btn-outline" type="button" data-contact-open>Обсудить ваш проект</button>
+      </div>
+      <div class="gallery-grid">
+        <article class="gallery-card"><div class="gallery-art"><div class="gallery-stone"></div><div class="gallery-base"></div></div><div class="gallery-caption"><b>Семейный мемориальный комплекс</b><span>Гранит · благоустройство</span></div></article>
+        <article class="gallery-card"><div class="gallery-art"><div class="gallery-stone" style="border-radius:4px;width:112px;height:145px"></div><div class="gallery-base"></div></div><div class="gallery-caption"><b>Лаконичная классика</b><span>Габбро-диабаз · гравировка</span></div></article>
+        <article class="gallery-card"><div class="gallery-art"><div class="gallery-stone" style="border-radius:55% 55% 4px 4px;background:linear-gradient(100deg,#51443e,#8d7869 50%,#493d38)"></div><div class="gallery-base"></div></div><div class="gallery-caption"><b>Индивидуальный эскиз</b><span>Красный гранит · цветник</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow">Полный цикл работ</div><h2>Услуги</h2></div></div>
+      <div class="services-grid">
+        <article class="service-card"><div class="service-icon">◈</div><h3>Изготовление памятников</h3><p>Подбор камня, разработка эскиза, резка, полировка и гравировка.</p></article>
+        <article class="service-card"><div class="service-icon">⌂</div><h3>Благоустройство участка</h3><p>Цветники, плитка, ограды, столы, скамейки и мемориальные комплексы.</p></article>
+        <article class="service-card"><div class="service-icon">✧</div><h3>Портрет и гравировка</h3><p>Художественная гравировка, оформление надписей и фотокерамика.</p></article>
+        <article class="service-card"><div class="service-icon">▱</div><h3>Установка</h3><p>Подготовка основания и профессиональный монтаж с гарантией.</p></article>
+        <article class="service-card"><div class="service-icon">↗</div><h3>Доставка</h3><p>Бережная доставка изделий до места установки по согласованному графику.</p></article>
+        <article class="service-card"><div class="service-icon">♡</div><h3>Уход за захоронением</h3><p>Разовые и регулярные работы по уборке и поддержанию порядка.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section price-section" id="prices">
+    <div class="container">
+      <div class="eyebrow">Стоимость работ</div><h2>Понятные цены</h2>
+      <p class="lead">Итоговая смета зависит от выбранного камня, размеров и сложности работ. Расчёт фиксируем до начала производства.</p>
+      <div class="price-table">
+        <div class="price-line"><span>Памятник из гранита</span><span>от 32 000 ₽</span></div>
+        <div class="price-line"><span>Гравировка портрета</span><span>от 8 000 ₽</span></div>
+        <div class="price-line"><span>Установка памятника</span><span>от 12 000 ₽</span></div>
+        <div class="price-line"><span>Цветник из гранита</span><span>от 9 000 ₽</span></div>
+        <div class="price-line"><span>Тротуарная плитка</span><span>от 2 500 ₽ / м²</span></div>
+        <div class="price-line"><span>Ограда металлическая</span><span>от 18 000 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="eyebrow">Ответы на важное</div><h2>Частые вопросы</h2>
+      <div class="faq-grid">
+        <details><summary>Сколько времени занимает изготовление?</summary><p>Обычно производство занимает от 3 до 6 недель. Срок зависит от выбранного камня, сложности проекта и сезона.</p></details>
+        <details><summary>Можно ли установить памятник зимой?</summary><p>Срок и возможность монтажа зависят от погодных условий и типа основания. Менеджер предложит подходящий график.</p></details>
+        <details><summary>Помогаете ли вы с выбором камня?</summary><p>Да. Покажем образцы, объясним разницу по фактуре и уходу, подготовим предварительный расчёт.</p></details>
+        <details><summary>Как заказать индивидуальный проект?</summary><p>Соберите проект в конструкторе или оставьте контакты. Специалист уточнит детали и согласует эскиз.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" aria-labelledby="reviewsTitle">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="eyebrow">Обратная связь</div><h2 id="reviewsTitle">Отзывы</h2></div>
+      </div>
+      <div class="review-invite">
+        <article class="review-card">
+          <div class="review-stars" aria-label="Оценка: 5 из 5">★★★★★</div>
+          <blockquote>«Спасибо за внимательное отношение и помощь с выбором камня. Всё объяснили, подготовили эскиз и выполнили работу аккуратно.»</blockquote>
+          <div class="review-author">Елена · Саратов</div>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="Оценка: 5 из 5">★★★★★</div>
+          <blockquote>«Заказывали памятник с установкой. Понравилось, что согласовали каждую деталь и держали нас в курсе на всех этапах.»</blockquote>
+          <div class="review-author">Андрей · Саратов</div>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="Оценка: 5 из 5">★★★★★</div>
+          <blockquote>«Обратились за гравировкой портрета. Результат получился достойным, специалисты отнеслись к нашей просьбе с заботой.»</blockquote>
+          <div class="review-author">Марина · Саратовская область</div>
+        </article>
+        <p class="review-note">Отзывы приведены как примеры оформления раздела.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contacts">
+    <div class="container">
+      <div class="section-head"><div><div class="eyebrow">Мы на связи</div><h2>Обсудим ваш проект</h2></div></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>С вниманием к каждой детали</h3>
+          <p>Оставьте заявку — свяжемся, ответим на вопросы и подготовим расчёт.</p>
+          <div class="contact-item"><span>Телефон</span><b><a href="tel:+78005553535">8 800 555-35-35</a></b></div>
+          <div class="contact-item"><span>Город</span><b>г. Саратов</b></div>
+          <div class="contact-item"><span>Режим работы</span><b>Ежедневно, 9:00–19:00</b></div>
+          <div class="contact-item"><span>Мессенджер</span><b><a href="https://t.me/your_company" target="_blank" rel="noopener">Написать в Telegram ↗</a></b></div>
+        </div>
+        <form class="form-card contact-form" id="leadForm" method="post">
+          <h3 id="contactTitle">Заявка на консультацию</h3>
+          <p class="lead">Поля со звёздочкой обязательны</p>
+          <div class="form-grid">
+            <div class="field"><label for="name">Ваше имя *</label><input id="name" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></div>
+            <div class="field"><label for="phone">Телефон *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__"></div>
+            <div class="field full"><label for="topic">Что вас интересует</label><input id="topic" name="topic" placeholder="Например: памятник с установкой"></div>
+            <div class="field full"><label for="comment">Комментарий</label><textarea id="comment" name="comment" placeholder="Можно указать пожелания или удобное время для звонка"></textarea></div>
+          </div>
+          <button class="btn" type="submit">Отправить заявку ↗</button>
+          <p class="form-help">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+          <p class="form-status" id="leadStatus" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+
+<footer><div class="container footer-row"><span class="footer-brand">© 2025 «Тихая память»</span><span>Памятники и благоустройство · Саратов</span><a href="tel:+78005553535">8 800 555-35-35</a><span>Ежедневно, 9:00–19:00</span><a href="https://t.me/your_company" target="_blank" rel="noopener">Telegram ↗</a></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+</script>
+
+<script>
+  // Для отправки заявок на Telegram подключите свой серверный обработчик.
+  // Токен Telegram-бота нельзя хранить в браузерном коде.
+  const LEAD_ENDPOINT = ""; // например: "/api/lead"
+  const TELEGRAM_SHARE = "https://t.me/share/url";
+
+  const $ = (id) => document.getElementById(id);
+  const toast = (text) => {
+    const el = $("toast"); el.textContent = text; el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 3000);
+  };
+  const controlsToWatch = ["shape","stone","width","height","inscription","flowerbed","slab","vase","bench","tiles","fence","fenceModel"];
+  const stonePrice = { black: 1, gray: 1.1, red: 1.18, green: 1.22 };
+
+  function updatePrice() {
+    const w = Number($("width").value) / 100, h = Number($("height").value) / 100;
+    let price = (32000 + w*h*92000) * stonePrice[$("stone").value];
+    if ($("flowerbed").checked) price += 9000;
+    if ($("slab").checked) price += 24000;
+    if ($("vase").checked) price += 6500;
+    if ($("bench").checked) price += 14000;
+    if ($("tiles").checked) price += 18000;
+    if ($("fence").checked) price += 18000 + Number($("fenceModel").value)*1800;
+    const roundedPrice = Math.round(price / 1000) * 1000;
+    $("configPrice").textContent = "от " + roundedPrice.toLocaleString("ru-RU") + " ₽";
+  }
+  function updateConfig() {
+    $("widthVal").textContent = $("width").value + " см";
+    $("heightVal").textContent = $("height").value + " см";
+    $("fenceField").style.display = $("fence").checked ? "flex" : "none";
+    updatePrice();
+  }
+  controlsToWatch.forEach(id => $(id).addEventListener("input", updateConfig));
+  updateConfig();
+</script>
+
+<script type="module">
+  const tip = $("viewerTip");
+  let modules;
+  try {
+    modules = await Promise.all([import("three"), import("three/addons/controls/OrbitControls.js")]);
+  } catch (error) {
+    tip.textContent = "Не удалось загрузить 3D-модель. Проверьте подключение к интернету и обновите страницу.";
+    console.error(error);
+  }
+  if (modules) {
+    try {
+      initViewer(modules[0], modules[1].OrbitControls);
+      tip.textContent = "Перетащите модель, чтобы повернуть · колёсико или жест двумя пальцами — масштаб";
+    } catch (error) {
+      tip.textContent = "Не удалось запустить 3D. Попробуйте открыть страницу в другом браузере с поддержкой WebGL.";
+      console.error(error);
+    }
+  }
+
+// ---------- 3D-конструктор ----------
+function initViewer(THREE, OrbitControls) {
+  const mount = $("scene");
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#e7e9e4");
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  camera.position.set(4.4, 3.6, 5.8);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  mount.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, .85, 0);
+  controls.enableDamping = true;
+  controls.maxPolarAngle = Math.PI * .48;
+  controls.minDistance = 3.5;
+  controls.maxDistance = 11;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 2.1));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+  sun.position.set(-3, 7, 5); sun.castShadow = true; scene.add(sun);
+
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 14),
+    new THREE.MeshStandardMaterial({ color: "#c9cec5", roughness: .9 })
+  );
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -.035; ground.receiveShadow = true; scene.add(ground);
+  const grid = new THREE.GridHelper(8, 20, 0x92998e, 0xb0b5ac);
+  grid.position.y = -.025; scene.add(grid);
+
+  const project = new THREE.Group(); scene.add(project);
+  const stoneColors = {
+    black: "#343a37", gray: "#737b78", red: "#714d43", green: "#4e6256"
+  };
+  let portraitUrl = "";
+
+  function mat(color, roughness = .48) {
+    return new THREE.MeshStandardMaterial({ color, roughness, metalness: .04 });
+  }
+  function box(parent, w, h, d, material, x, y, z) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh);
+    return mesh;
+  }
+  function makeStoneShape(w, h, shapeName) {
+    const s = new THREE.Shape();
+    s.moveTo(-w/2, 0); s.lineTo(w/2, 0);
+    if (shapeName === "rect") {
+      s.lineTo(w/2, h); s.lineTo(-w/2, h);
+    } else if (shapeName === "classic") {
+      s.lineTo(w/2, h*.78); s.quadraticCurveTo(w/2, h, w*.28, h);
+      s.lineTo(-w*.28, h); s.quadraticCurveTo(-w/2, h, -w/2, h*.78);
+    } else if (shapeName === "wave") {
+      s.lineTo(w/2, h*.76); s.quadraticCurveTo(w*.05, h*.92, w/2, h);
+      s.quadraticCurveTo(0, h*.93, -w/2, h);
+      s.lineTo(-w/2, h*.76);
+    } else {
+      s.lineTo(w/2, h*.78); s.quadraticCurveTo(w/2, h, 0, h);
+      s.quadraticCurveTo(-w/2, h, -w/2, h*.78);
+    }
+    s.closePath(); return s;
+  }
+  function textTexture(text) {
+    const canvas = document.createElement("canvas"); canvas.width = 512; canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#eee9dc"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "600 34px Georgia";
+    const words = (text || "Светлая память").split(" ");
+    const lines = []; let line = "";
+    words.forEach(word => {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > 420 && line) { lines.push(line); line = word; } else line = test;
+    });
+    if (line) lines.push(line);
+    const shown = lines.slice(0, 3);
+    shown.forEach((l, i) => ctx.fillText(l, 256, 80 + i * 46));
+    const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+  }
+  function rebuild() {
+    while (project.children.length) {
+      const obj = project.children[project.children.length - 1];
+      project.remove(obj);
+      obj.traverse?.(child => {
+        child.geometry?.dispose();
+        if (child.material) {
+          const materials = Array.isArray(child.material) ? child.material : [child.material];
+          materials.forEach(m => { m.map?.dispose(); m.dispose(); });
+        }
+      });
+    }
+    const w = Number($("width").value) / 100;
+    const h = Number($("height").value) / 100;
+    const depth = .15;
+    const stoneMat = mat(stoneColors[$("stone").value], .32);
+    const baseMat = mat("#555c56", .36);
+    const darkMat = mat("#38443b", .65);
+    const plotW = 1.55, plotD = 2.15;
+
+    // Основание и стела
+    box(project, w + .18, .14, .55, baseMat, 0, .07, -.62);
+    const stoneGeo = new THREE.ExtrudeGeometry(makeStoneShape(w, h, $("shape").value), {
+      depth, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: .012, bevelThickness: .012
+    });
+    const stone = new THREE.Mesh(stoneGeo, stoneMat);
+    stone.position.set(0, .14, -depth / 2 - .58); stone.castShadow = true; stone.receiveShadow = true; project.add(stone);
+
+    const frontZ = -.58 + depth / 2 + .024;
+    if (portraitUrl) {
+      new THREE.TextureLoader().load(portraitUrl, texture => {
+        if (stone.parent !== project) {
+          texture.dispose();
+          return;
+        }
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const photo = new THREE.Mesh(new THREE.PlaneGeometry(w*.42, h*.42), new THREE.MeshBasicMaterial({ map: texture }));
+        photo.position.set(0, .14 + h*.68, frontZ); project.add(photo);
+      });
+    }
+    const inscription = new THREE.Mesh(
+      new THREE.PlaneGeometry(w*.76, h*.24),
+      new THREE.MeshBasicMaterial({ map: textTexture($("inscription").value), transparent: true, depthWrite: false })
+    );
+    inscription.position.set(0, .14 + h*(portraitUrl ? .25 : .48), frontZ + .002);
+    project.add(inscription);
+
+    // Плита, цветник и плитка
+    if ($("slab").checked) box(project, plotW, .09, 1.2, mat("#666e68", .35), 0, .045, .36);
+    if ($("flowerbed").checked) {
+      box(project, .72, .12, .72, mat("#68705d"), 0, .06, .30);
+      box(project, .62, .035, .62, mat("#373d36", .9), 0, .13, .30);
+    }
+    if ($("tiles").checked) {
+      const tileMat = mat("#b7b8ad", .8);
+      for (let x = -2; x <= 2; x++) for (let z = 0; z < 4; z++) {
+        box(project, .27, .035, .27, tileMat, x*.29, .018, .55 + z*.29);
+      }
+    }
+
+    // Ограда: семь вариантов отличаются рисунком и числом стоек
+    if ($("fence").checked) {
+      const variant = Number($("fenceModel").value);
+      const railMat = mat(variant === 5 ? "#565e59" : "#343a36", .38);
+      const n = 3 + (variant % 3);
+      const halfW = plotW/2, halfD = plotD/2, fenceY = .36;
+      for (let i = 0; i <= n; i++) {
+        const x = -halfW + i*(plotW/n);
+        box(project, .055, .48, .055, railMat, x, fenceY, -halfD);
+        box(project, .055, .48, .055, railMat, x, fenceY, halfD);
+        const z = -halfD + i*(plotD/n);
+        box(project, .055, .48, .055, railMat, -halfW, fenceY, z);
+        box(project, .055, .48, .055, railMat, halfW, fenceY, z);
+      }
+      for (const z of [-halfD, halfD]) {
+        box(project, plotW, .045, .045, railMat, 0, .30, z);
+        if (variant !== 2 && variant !== 6) box(project, plotW, .045, .045, railMat, 0, .48, z);
+      }
+      for (const x of [-halfW, halfW]) {
+        box(project, .045, .045, plotD, railMat, x, .30, 0);
+        if (variant !== 2 && variant !== 6) box(project, .045, .045, plotD, railMat, x, .48, 0);
+      }
+    }
+
+    if ($("vase").checked) {
+      const vase = new THREE.Mesh(new THREE.CylinderGeometry(.07, .11, .28, 20), mat("#515b54", .3));
+      vase.position.set(.55, .14, .47); vase.castShadow = true; project.add(vase);
+    }
+    if ($("bench").checked) {
+      const benchMat = mat("#5d625a", .45);
+      box(project, .82, .08, .26, benchMat, -.42, .48, 1.04);
+      box(project, .82, .35, .055, benchMat, -.42, .70, 1.16);
+      for (const x of [-.75, -.09]) box(project, .06, .45, .06, benchMat, x, .23, 1.04);
+    }
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
+    const width = mount.clientWidth, height = mount.clientHeight;
+    renderer.setSize(width, height, false); camera.aspect = width / height; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(mount);
+  resize();
+  const animate = () => { requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); };
+  animate();
+
+  controlsToWatch.forEach(id => $(id).addEventListener("input", rebuild));
+  function updatePortrait() {
+    const file = $("portrait").files[0];
+    if (portraitUrl) URL.revokeObjectURL(portraitUrl);
+    portraitUrl = file ? URL.createObjectURL(file) : "";
+    rebuild();
+  }
+  $("portrait").addEventListener("change", updatePortrait);
+  updatePortrait();
+}
+</script>
+
+<script>
+  const leadStatus = $("leadStatus");
+  function openContact(topic = "") {
+    $("topic").value = topic;
+    leadStatus.textContent = "";
+    document.getElementById("contacts").scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => $("name").focus({ preventScroll: true }), 350);
+  }
+  document.querySelectorAll("[data-contact-open]").forEach(button => {
+    button.addEventListener("click", () => openContact(button.dataset.contactOpen));
+  });
+
+  // ---------- Каталог: 8 категорий × 8 товаров = 64 позиции ----------
+  const categoryData = [
+    ["Памятники", ["Аркада","Семейный","Вертикаль","Классика","Милан","Элегия","Грань","Соло"], 32000],
+    ["Ограды", ["Классическая","Строгая","Кованая","Узорная","Гранитная","Минимал","Декор","Линия"], 18000],
+    ["Цветники", ["Прямой","Угловой","Компакт","Классик","Гранит","Двойной","Лаконичный","Флора"], 9000],
+    ["Плиты", ["Полированная","Матовая","Гранитная","Компакт","Двойная","Классика","Семейная","Премиум"], 14000],
+    ["Вазы", ["Ваза малая","Ваза гранитная","Сосуд классик","Ваза строгая","Ваза высокая","Сосуд Флора","Ваза круглая","Ваза премиум"], 3500],
+    ["Скамейки", ["Лавочка малая","Лавочка гранит","Скамья классик","Лавочка строгая","Скамья дуэт","Лавочка Флора","Скамья компакт","Скамья премиум"], 10000],
+    ["Плитка", ["Квадрат","Брусчатка","Плитка гранит","Классик","Серая","Песочная","Гладкая","Фактурная"], 2200],
+    ["Аксессуары", ["Лампада","Крест","Табличка","Подсвечник","Фотокерамика","Столик","Подставка","Комплект ухода"], 1800]
+  ];
+  const products = [];
+  categoryData.forEach(([category, names, base], ci) => names.forEach((name, i) => {
+    products.push({ name, category, price: base + i * (ci < 2 ? 2500 : 850), type: ci });
+  }));
+  const filters = $("filters"), productGrid = $("products");
+  let activeCategory = "Все", searchTerm = "";
+  ["Все", ...categoryData.map(c => c[0])].forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (cat === "Все" ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      filters.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderProducts();
+    });
+    filters.appendChild(btn);
+  });
+  const search = document.createElement("input");
+  search.className = "search"; search.placeholder = "Поиск по каталогу";
+  search.setAttribute("aria-label", "Поиск по каталогу");
+  search.addEventListener("input", () => { searchTerm = search.value.toLowerCase(); renderProducts(); });
+  filters.appendChild(search);
+
+  function renderProducts() {
+    productGrid.innerHTML = "";
+    const shown = products.filter(p =>
+      (activeCategory === "Все" || p.category === activeCategory) &&
+      (p.name.toLowerCase().includes(searchTerm) || p.category.toLowerCase().includes(searchTerm))
+    );
+    if (!shown.length) { productGrid.innerHTML = '<div class="empty-state">Ничего не найдено. Попробуйте изменить запрос.</div>'; return; }
+    shown.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+      card.innerHTML = `<div class="product-art type-${p.type}"></div>
+        <h3>${p.name}</h3>
+        <div class="product-meta"><span class="product-category">${p.category}</span>
+        <span class="product-price">от ${p.price.toLocaleString("ru-RU")} ₽</span></div>
+        <button class="btn btn-small" type="button">Заказать</button>`;
+      card.querySelector("button").addEventListener("click", () => {
+        openContact("Заказ: " + p.name + " (" + p.category + ")");
+      });
+      productGrid.appendChild(card);
+    });
+  }
+  renderProducts();
+
+  // Заявка из конструктора заполняет тему формы
+  $("projectButton").addEventListener("click", () => {
+    openContact("Проект из 3D-конструктора. " + getConfigSummary());
+  });
+  function getConfigSummary() {
+    return `${$("shape").selectedOptions[0].text}, ${$("stone").selectedOptions[0].text}, ${$("width").value}×${$("height").value} см, ${$("configPrice").textContent}.`;
+  }
+
+  // Заявка: при подключённом сервере отправляется на него; в демо открывается Telegram share.
+  $("leadForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+    leadStatus.textContent = "";
+    const message = [
+      "Заявка с сайта «Тихая память»",
+      "Имя: " + data.name,
+      "Телефон: " + data.phone,
+      data.topic ? "Интересует: " + data.topic : "",
+      data.comment ? "Комментарий: " + data.comment : ""
+    ].filter(Boolean).join("\n");
+
+    if (LEAD_ENDPOINT) {
+      const submit = form.querySelector('[type="submit"]');
+      submit.disabled = true;
+      try {
+        const response = await fetch(LEAD_ENDPOINT, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error("Request failed");
+        form.reset();
+        leadStatus.textContent = "Заявка отправлена. Мы скоро свяжемся с вами.";
+        toast("Заявка отправлена. Мы скоро свяжемся с вами.");
+      } catch {
+        leadStatus.textContent = "Не удалось отправить заявку. Попробуйте позвонить нам.";
+        toast("Не удалось отправить заявку. Попробуйте позвонить нам.");
+      } finally {
+        submit.disabled = false;
+      }
+    } else {
+      const url = TELEGRAM_SHARE + "?url=" + encodeURIComponent(location.href) + "&text=" + encodeURIComponent(message);
+      window.open(url, "_blank", "noopener");
+      leadStatus.textContent = "В Telegram выберите получателя и подтвердите отправку. Сайт не отправляет заявку автоматически.";
+    }
+  });
+
+  $("menuToggle").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+  $("navLinks").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("navLinks").classList.remove("open")));
+</script>
+</body>
+</html>
